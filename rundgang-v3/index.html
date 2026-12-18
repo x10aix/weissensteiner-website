@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de-AT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#203d34"><link rel="icon" href="data:,">
+<meta name="description" content="Der dritte 3D-Rundgang durch das Haus mit Carport aus der Neubaugalerie von Ing. Josef Weissensteiner. Mit beiden Geschoßen und interaktiven Grundrissen.">
+<title>Haus mit Carport · 3D-Rundgang 3 · Weissensteiner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#23372f;background:#e6e9df;font:15px/1.45 "Segoe UI",Arial,sans-serif;overflow:hidden;user-select:none;--paper:#fffdf7;--ink:#203d34;--line:#23372f26;--sh:0 6px 26px #14281e25,0 1px 3px #14281e16}
+#view,#tags{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#view{cursor:grab}#view:active{cursor:grabbing}#tags{pointer-events:none}
+button,select{cursor:pointer;font:inherit;color:inherit;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:44px;font-weight:600;font-size:14px;padding:0 16px;border-radius:11px;transition:background .16s,box-shadow .16s}
+button:hover,select:hover{background:#e5ebe3}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e89c53;outline-offset:3px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}.card,.icon{background:var(--paper);box-shadow:var(--sh);border-radius:16px}.icon{width:46px;height:46px;padding:0;border-radius:50%}header{position:absolute;top:24px;left:26px;right:26px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;padding:13px 18px 14px;gap:13px;line-height:1.08}.brand svg{width:40px;height:36px;color:#b45432;stroke-width:2.2}
+.brand b{font:600 19px/1.2 Georgia,serif;letter-spacing:-.4px}.brand small{font-size:10px;font-weight:700;letter-spacing:1.95px;display:block;margin-top:3px;text-transform:uppercase}
+.tools{display:flex;gap:10px}
+#dock{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;left:50%;transform:translateX(-50%);flex-direction:column;gap:10px;pointer-events:none}
+nav,#walktools{display:flex;padding:6px;gap:3px;pointer-events:auto;align-items:center}
+button.on{background:#e1e9e1;color:#203d34}.primary{background:var(--ink);color:var(--paper);margin-left:5px}.primary:hover{background:#365c50}
+#hint{font-size:13px;color:white;text-shadow:0 1px 2px #17291fb3;font-weight:500;display:flex;align-items:center;gap:10px;background:#1a2c25bc;backdrop-filter:blur(8px);padding:7px 15px;border-radius:24px;white-space:nowrap}#hint svg{width:16px;height:16px}
+#tags button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);min-height:29px;font-size:12px;padding:4px 10px;border-radius:16px;box-shadow:0 2px 6px #0002;background:#fffef8ee;gap:5px}
+#tags button:before{content:'';width:6px;height:6px;background:#b45432;border-radius:50%}#tags button:hover{background:var(--ink);color:white}
+#locator{position:absolute;top:96px;left:26px;padding:11px 15px;display:flex;flex-direction:column;align-items:start;gap:5px;font-size:14px}#locator span{color:#947147;font-size:11px;letter-spacing:.8px}
+#map{width:148px;height:133px;display:block;cursor:pointer}#locator.fold #map{display:none}
+#pad{position:absolute;bottom:115px;left:25px;border:1px solid #fff9;border-radius:50%;width:108px;height:108px;background:#25382b55;touch-action:none;display:grid;place-items:center}
+#pad i{background:var(--paper);width:45px;height:45px;border-radius:50%;box-shadow:var(--sh)}
+dialog{border:none;border-radius:22px;background:var(--paper);width:min(472px,92vw);padding:28px;color:inherit;box-shadow:0 16px 70px #112a2255;user-select:text;max-height:88dvh}
+dialog::backdrop{background:#10251c70;backdrop-filter:blur(5px)}h1{font:normal 30px Georgia,serif;letter-spacing:-.8px;margin:17px 0 7px}dialog p{margin:12px 0}dialog a{color:#265745}dialog small{font-weight:bold;font-size:11px;color:#a24a29;letter-spacing:1.4px;text-transform:uppercase}#close{float:right;padding:0;min-height:34px;width:34px}hr{border:none;border-top:1px solid var(--line);margin:18px 0}#error{position:absolute;left:10%;top:40%;width:80%;background:white;padding:28px;border-radius:16px}
+#go{max-width:230px;padding:0 12px}#walktools button{padding:0 12px}
+@media(max-width:720px),(max-height:530px){
+header{top:13px;left:13px;right:13px}.brand{padding:9px 12px;gap:8px;border-radius:12px}.brand b{font-size:16px}.brand small{font-size:8px;letter-spacing:1.52px}.brand svg{width:31px;height:30px}
+.icon{width:39px;height:39px;min-height:39px}.tools{gap:6px}
+#dock{bottom:max(13px,env(safe-area-inset-bottom));gap:7px}button,select{font-size:13px;gap:5px;padding:0 11px;min-height:40px}#hint{font-size:11px;gap:7px;padding:6px 12px}#hint svg{display:none}
+#locator{left:13px;top:76px;font-size:12px;padding:8px 10px}#map{width:105px;height:95px}#go{max-width:152px;font-size:12px;padding:0 5px}#walktools button{padding:0 9px}#tags button{min-height:24px;font-size:10px;padding:3px 6px}#pad{left:17px;bottom:108px}
+}
+@media(max-width:580px){nav button{flex-direction:column;gap:2px;font-size:11px;padding:5px 12px}nav button svg{width:19px;height:19px}.primary{margin-left:1px}.long{display:none}#walktools button{font-size:12px}#walktools button svg{width:17px}#tools{gap:4px}#tags button:before{display:none}}
+@media(max-width:375px){.brand small{display:none}.brand{padding:7px}.brand b{font-size:14px}nav button{padding:5px 8px}#walktools button{padding:0 6px}#go{max-width:132px}}
+@media(max-height:530px){#map,#hint{display:none}#locator{top:70px}#pad{bottom:22px;width:86px;height:86px}#tags button{font-size:10px;padding:1px 4px;min-height:20px}}
+#tour{display:flex;align-items:center;gap:3px;padding:6px;pointer-events:auto}
+#tour button{padding:0 12px;min-height:48px}
+#tour .switch{min-width:42px;padding:0 4px}
+#spotwrap{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 9px;width:167px}
+#counter{font-size:10px;font-weight:700;letter-spacing:1.55px;color:#995033;padding-left:4px}
+#spots{font-size:15px;min-height:24px;padding:0 3px;width:100%;border-radius:4px}
+#loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--paper);box-shadow:var(--sh);z-index:2;font-weight:500;max-width:96vw;white-space:normal}
+#sphere{padding:0 17px;border-radius:26px;height:46px}
+#orbit{border-left:1px solid var(--line);border-radius:0 9px 9px 0}
+#orbit:hover{border-radius:10px}
+#tour #free{padding-inline:19px}
+#intro{position:absolute;inset:0;background:#e4e6dc;pointer-events:auto;display:grid;place-items:center;z-index:3;gap:12px}
+#intro span{display:flex;align-items:center;gap:12px;font:21px Georgia;color:var(--ink)}
+#intro span:before{content:'';border:2px solid #203d3433;border-top-color:#a7573a;display:block;width:24px;height:24px;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:720px),(max-height:530px){
+#sphere{height:39px;min-height:39px;padding:0 10px}
+#sphere .caption{display:none}
+#tour button{padding:0 9px;min-height:44px}
+#tour #free{padding-inline:10px}#spotwrap{width:142px}
+}
+@media(max-width:580px){
+#tour{max-width:calc(100vw - 18px);gap:0;padding:5px}
+#tour button{font-size:11px;gap:1px;flex-direction:column;padding:0 7px}
+#tour .switch{min-width:31px;padding:0}#spots{font-size:13px;font-weight:600}
+#spotwrap{width:128px;padding:0 2px}
+#counter{font-size:9px}
+#tour #free{padding:0 9px}#tour #orbit{padding:0 9px}
+#sphere{position:absolute;top:58px;right:0;font-size:12px}
+#sphere .caption{display:inline}
+}
+@media(max-width:360px){#tour #free,#tour #orbit{padding:0 5px}#spotwrap{width:110px}#spots{font-size:12px}}
+</style></head>
+<body><div id="intro"><span>Haus wird geladen …</span></div><canvas id="view" aria-label="Interaktive 3D-Ansicht des Hauses"></canvas>
+<div id="tags"></div>
+<header><div class="brand card"><svg viewBox="0 0 42 38"><path d="M2 16 21 4l19 12M6 17v15h11V21l9-6 10 6v11H24V22M11 16v11"/></svg><div><b>Weissensteiner</b><small>Bauzeichenbüro</small></div></div>
+<div class="tools"><button id="sphere" class="card" hidden data-i="sphere" title="360°-Ansichten"><span>360°<span class="caption">-Ansichten</span></span></button><button id="reset" class="icon" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen" data-i="reset"></button><button id="info" class="icon" aria-label="Projekt und Bedienung" title="Projekt und Bedienung" data-i="info"></button><button id="full" class="icon" aria-label="Vollbild" title="Vollbild" data-i="full"></button></div></header>
+<button class="card" id="locator" hidden title="Karte ein- oder ausblenden"><div><span id="level"></span> &nbsp;<b id="room"></b></div><canvas id="map" width="370" height="334"></canvas></button>
+<div id="pad" hidden aria-label="Mit dem Finger bewegen"><i></i></div>
+<button id="loading" hidden aria-live="polite"></button>
+<div id="dock">
+<div id="hint"></div>
+<div class="card" id="tour" hidden>
+<button class="switch" id="prev" data-i="prev" aria-label="Vorige Ansicht"></button>
+<div id="spotwrap"><span id="counter"></span><select id="spots" aria-label="360°-Ansicht wählen"></select></div>
+<button class="switch" id="next" data-i="next" aria-label="Nächste Ansicht"></button>
+<button id="orbit" data-i="house">3D-Modell</button><button id="free" class="primary" data-i="walk">Frei gehen</button>
+</div>
+<nav class="card" aria-label="Ansichten">
+<button id="ext" data-i="house">Außen</button><button id="eg" data-i="eg">EG</button>
+<button id="og" data-i="og">OG</button><button class="primary" id="enter" data-i="walk">Haus betreten</button>
+</nav>
+<div class="card" id="walktools" hidden><button id="back" data-i="house">Außen</button><button id="plan" data-i="eg">Grundriss</button><select id="go" aria-label="Standort wählen"><option value="">Raum wählen</option></select></div>
+</div>
+<dialog id="about"><button id="close" aria-label="Schließen" data-i="x"></button><small>3D-Rundgang · Variante 3</small>
+<h1>Einfamilienhaus mit Carport</h1>
+<p>Das Vorbild ist das „Einfamilienhaus mit überdachtem Autoabstellplatz“ aus der <a href="https://www.xn--bro-weissensteiner-m6b.at/galerieEinfaminienh%C3%A4user" target="_blank" rel="noopener">Neubaugalerie von Ing. Josef Weissensteiner</a>.</p>
+<p>Die Außenansicht und der abgebildete Einreichplan liefern die Gebäudeform und die Raumaufteilung. Maße und Details sind angenähert. Einrichtung, Garten und Materialien sind beispielhaft. Die Darstellung ist kein vermessener Bestand.</p>
+<hr><p><b>360°-Ansichten</b> &nbsp; Acht vorab berechnete Panoramen zeigen das Haus bei Tageslicht. Zum Umsehen ziehen oder wischen. Mit den Pfeilen und der Raumliste wechselst du den Standort.</p>
+<p><b>Frei gehen</b> &nbsp; Die Kamera wechselt an diesem Standort in das begehbare Modell. Für flüssige Bewegungen sind Beleuchtung und Umgebung vereinfacht.</p>
+<p><b>3D-Modell</b> &nbsp; Ziehen dreht das Haus. Mit dem Mausrad oder zwei Fingern zoomst du.</p>
+<p><b>Grundriss</b> &nbsp; Wähle EG oder OG und klicke auf einen Raumnamen, um dort zu starten.</p>
+<p><b>Im Haus</b> &nbsp; Ziehen ändert die Blickrichtung. Gehe mit WASD, den Pfeiltasten oder dem Steuerkreis. Klicke auf eine freie Stelle am Boden, um geradeaus dorthin zu gehen. Die Treppe verbindet beide Ebenen.</p>
+<p><b>Esc</b> bringt dich zur Außenansicht zurück.</p><hr>
+<p>Materialien und Landschaftspanorama von <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a> (CC0). Das Panorama zeigt eine beispielhafte Umgebung.</p></dialog>
+<div id="error" hidden>Die 3D-Ansicht benötigt WebGL 2. Bitte öffne die Seite in einem aktuellen Browser mit aktivierter Grafikbeschleunigung.</div>
+<script src="haus.js"></script></body></html>
